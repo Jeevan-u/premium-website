@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Tajawal } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
 const titleFont = Cormorant_Garamond({
@@ -14,44 +14,34 @@ const bodyFont = Manrope({
   weight: ["400", "500", "600", "700"],
 });
 
-const arabicFont = Tajawal({
-  variable: "--font-arabic",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
-});
-
 export const metadata: Metadata = {
-  title: "Al Taqi Poly Clinic | Dermatology, Plastic Surgery & Aesthetics Kuwait",
+  title: "Prashali Skin Sciences | Dermatology & Aesthetics - Nelamangala, Bangalore",
   description:
-    "Advanced dermatology and aesthetic care in Kuwait. Premium consultations, laser treatments, Botox, fillers, skin rejuvenation, and digital-first appointment booking.",
+    "Advanced dermatology and aesthetic care in Nelamangala, Bangalore. Expert consultations, laser treatments, skin rejuvenation, and personalized skincare solutions by Dr. Varsha R Koti.",
   keywords: [
-    "Dermatology Kuwait",
-    "Aesthetic clinic Kuwait",
-    "Laser treatment Kuwait",
-    "Botox fillers Kuwait",
-    "Dermatology and aesthetics",
-    "Al Taqi Poly Clinic",
+    "Dermatology Bangalore",
+    "Skin clinic Nelamangala",
+    "Prashali Skin Sciences",
+    "Dr. Varsha R Koti",
+    "Skin treatment Bangalore",
+    "Aesthetic clinic Bangalore",
   ],
   alternates: {
     canonical: "/",
-    languages: {
-      en: "/",
-      ar: "/?lang=ar",
-    },
   },
   openGraph: {
-    title: "Al Taqi Poly Clinic | Dermatology, Plastic Surgery & Aesthetics Kuwait",
+    title: "Prashali Skin Sciences | Dermatology & Aesthetics - Nelamangala, Bangalore",
     description:
-      "World-class dermatology and aesthetic care in Kuwait with premium medical experience.",
+      "Expert dermatology and aesthetic care in Nelamangala, Bangalore with personalized treatment plans.",
     type: "website",
     locale: "en_US",
-    siteName: "Al Taqi Poly Clinic",
+    siteName: "Prashali Skin Sciences",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Al Taqi Poly Clinic | Dermatology, Plastic Surgery & Aesthetics Kuwait",
+    title: "Prashali Skin Sciences | Dermatology & Aesthetics - Nelamangala, Bangalore",
     description:
-      "Advanced dermatology, laser, and aesthetic care with premium concierge experience.",
+      "Advanced dermatology and aesthetic care with personalized skincare solutions.",
   },
   robots: {
     index: true,
@@ -65,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${titleFont.variable} ${bodyFont.variable} ${arabicFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${titleFont.variable} ${bodyFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

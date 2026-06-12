@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   CalendarCheck2,
   ChevronDown,
-  Clock3,
   Instagram,
   MessageCircle,
   Moon,
@@ -18,7 +17,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-type Lang = "en" | "ar";
+type Lang = "en";
 
 const heroImages = [
   "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=2200&q=80",
@@ -43,228 +42,128 @@ const instagramImages = [
 
 const instagramAccounts = [
   {
-    label: "Dr. Nourah AlSulaili",
-    handle: "drnoraalsulaili",
-  },
-  {
-    label: "Dr. Majed Al Taqi",
-    handle: "draltaqi",
+    label: "Prashali Skin Sciences",
+    handle: "prashali_skin_sciences",
   },
 ];
 
 const copy = {
   en: {
-    nav: ["Home", "Services", "Doctors", "Gallery", "Booking", "Contact"],
-    heroTitle: "Your Beauty, Advanced Medical Care",
+    nav: ["Home", "Services", "About", "Testimonials", "Contact"],
+    heroTitle: "Take Best Quality Treatment for Skin. Hair. Aesthetics.",
     heroText:
-      "A premier destination for plastic surgery, reconstructive procedures, advanced dermatology, laser treatments, and skin & body care — where medical expertise meets confidence and beauty.",
-    bookNow: "Book Premium Consultation",
-    explore: "Explore Signature Services",
+      "Expertise in dermatology. Personalized care. Delivering science-backed skin, hair, and aesthetic treatments with compassion and precision.",
+    bookNow: "Book Appointment",
+    explore: "About Us",
     floating: [
-      "Skin Care",
-      "Body Care",
-      "Laser Department",
-      "Plastic Surgery",
-      "Non-Surgical Aesthetics",
-      "Dermatology",
+      "Clinical Dermatology",
+      "Dermatosurgery",
+      "Laser & Aesthetics",
+      "Hair & Scalp Care",
+      "Anti-Aging Solutions",
+      "Medical & Cosmetic Dermatology",
     ],
     aboutTitle: "About the Clinic",
     aboutText:
-      "At Al Taqi Clinic, we combine medical expertise, advanced technology, and premium care to provide a comprehensive experience in dermatology, laser treatments, surgical and non-surgical aesthetics. Our medical team follows the latest international standards to deliver safe, natural, and noticeable.",
-    counters: ["Happy Patients", "Years Experience", "Treatments Completed"],
-    pathwayTitle: "The Ultimate Beauty",
+      "At Prashali Skin Sciences, our foremost objective is to comprehensively assess your skin and hair concerns, recommend the most appropriate treatment options, and formulate a personalized care plan tailored to achieve optimal clinical and aesthetic outcomes. All our dermatological procedures are performed using FDA-approved technologies and are firmly rooted in evidence-based medical guidelines, ensuring the highest standards of safety, efficacy, and patient satisfaction.",
+    counters: ["Advanced Procedures", "Client Retention", "Years Experience"],
+    pathwayTitle: "Why Choose Us",
     pathway: [
-      "AI Skin Assessment & Medical Mapping",
-      "Consultant Diagnosis & Personalized Plan",
-      "Precision Treatment Session",
-      "Smart Follow-up and Maintenance",
+      "Advanced Technology. Trusted Protocols.",
+      "Comprehensive Assessment & Personalized Plan",
+      "FDA-Approved Technologies & Evidence-Based Care",
+      "Compassionate, Patient-First Approach",
     ],
-    servicesTitle: "Signature Services",
-    doctorTitle: "Featured Specialist",
-    beforeAfterTitle: "Before & After Result Studio",
-    testimonialsTitle: "Patient Experience",
-    bookingTitle: "Book Your Appointment",
-    bookingSubtitle: "Fast scheduling with WhatsApp, call, or online consultation.",
-    blogTitle: "Dermatology Insights",
+    servicesTitle: "Our Dermatology Services",
+    doctorTitle: "Meet Our Specialist",
+    beforeAfterTitle: "Before & After Results",
+    testimonialsTitle: "What Our Patients Say",
+    bookingTitle: "Book Your Appointment Today",
+    bookingSubtitle: "Your personalized skin and hair treatment plan starts with one click. Schedule your consultation now and take the first step toward your transformation.",
+    blogTitle: "Skincare Insights",
     aiTitle: "AI Skin Analysis",
     aiText:
       "Upload a photo and receive a preliminary skin analysis score, hydration indicators, and recommended treatment direction before your visit.",
     faqTitle: "Frequently Asked Questions",
-    instagramTitle: "Instagram Highlights",
+    instagramTitle: "Follow Us on Instagram",
     footerTag:
-      "Advanced expertise in dermatology, aesthetics, and specialized care in Kuwait.",
-    offerTitle: "Exclusive May Offer",
-    offerText: "20% off on skin rejuvenation packages this week.",
+      "Transform Your Skin with Expert Dermatological Care in Nelamangala, Bangalore.",
+    offerTitle: "Exclusive Offer",
+    offerText: "Get in touch for ongoing offers and packages.",
     close: "Close",
     online: "Online Consultation",
     callNow: "Call Now",
     whatsapp: "WhatsApp",
     submit: "Confirm Appointment",
   },
-  ar: {
-    nav: ["الرئيسية", "الخدمات", "الأطباء", "المعرض", "الحجز", "التواصل"],
-    heroTitle: "جمالك… بعناية طبية متقدمة",
-    heroText:
-      "وجهة متخصصة في جراحات التجميل والترميم، والأمراض الجلدية المتقدمة، وعلاجات الليزر، والعناية بالبشرة والجسم — حيث تلتقي الخبرة بالثقة والجمال.",
-    bookNow: "احجز استشارة مميزة",
-    explore: "استعرض الخدمات المميزة",
-    floating: ["العناية بالبشرة", "العناية بالجسم", "قسم الليزر", "التجميل الجراحي", "التجميل غير الجراحي", "الجلدية"],
-    aboutTitle: "عن العيادة",
-    aboutText:
-      "في مستوصف التقي، نجمع بين الخبرة الطبية، التقنيات الحديثة، والرعاية الراقية لنقدم تجربة متكاملة في الجلدية، الليزر، والتجميل الجراحي وغير الجراحي. يعمل فريقنا الطبي وفق أحدث المعايير العالمية لتحقيق نتائج آمنة، طبيعية، وملموسة.",
-    counters: ["مريض سعيد", "سنوات خبرة", "علاج مكتمل"],
-    pathwayTitle: "رحلة الجمال المتكاملة",
-    pathway: [
-      "تحليل ذكي للبشرة وتقييم طبي",
-      "تشخيص استشاري وخطة مخصصة",
-      "جلسة علاج دقيقة",
-      "متابعة ذكية واستمرارية النتائج",
+};
+
+const serviceCategories = [
+  {
+    title: "Clinical Dermatology",
+    desc: "Diagnosis, personalized treatment, advanced dermatological care, and solutions for overall skin and hair health.",
+    items: [
+      "Acne and Acne Scars", "Psoriasis", "Vitiligo", "Eczema",
+      "Atopic Dermatitis", "Hair loss, Hair thinning, Alopecia areata",
+      "Pigmentation", "Infections - Bacterial, Fungal", "Urticaria",
+      "Keloids", "Ulcers", "Skin Tags", "Rosacea", "Skin Cancer",
     ],
-    servicesTitle: "الخدمات المميزة",
-    doctorTitle: "الطبيب الاستشاري",
-    beforeAfterTitle: "استوديو قبل وبعد",
-    testimonialsTitle: "تجربة المرضى",
-    bookingTitle: "احجز موعدك",
-    bookingSubtitle: "جدولة سريعة عبر واتساب أو الاتصال أو الاستشارة الإلكترونية.",
-    blogTitle: "مقالات جلدية",
-    aiTitle: "تحليل البشرة بالذكاء الاصطناعي",
-    aiText:
-      "ارفع صورة للبشرة واحصل على تقييم مبدئي للمؤشرات الجلدية وتوصية علاجية قبل زيارتك.",
-    faqTitle: "الأسئلة الشائعة",
-    instagramTitle: "أحدث منشورات إنستغرام",
-    footerTag:
-      "خبرة متقدمة في الجلدية والتجميل والعناية المتخصصة في الكويت",
-    offerTitle: "عرض مايو الحصري",
-    offerText: "خصم 20% على باقات تجديد البشرة هذا الأسبوع.",
-    close: "إغلاق",
-    online: "استشارة أونلاين",
-    callNow: "اتصل الآن",
-    whatsapp: "واتساب",
-    submit: "تأكيد الموعد",
-  },
-} as const;
-
-const services = [
-  {
-    titleEn: "Dermatology Consultation",
-    titleAr: "استشارة الجلدية",
-    descEn: "Specialized medical assessment tailored to your skin's unique needs and concerns.",
-    descAr: "تقييم طبي متخصص لوضع خطة علاجية تناسب احتياجات بشرتك",
   },
   {
-    titleEn: "Cosmetic Surgery Consultation",
-    titleAr: "استشارة الجراحات التجميلية",
-    descEn: "Expert consultation to discuss surgical options and create a personalized aesthetic plan.",
-    descAr: "استشارة متخصصة لمناقشة الخيارات الجراحية ووضع خطة تناسب أهدافك الجمالية.",
+    title: "Dermatosurgery",
+    desc: "Specialized surgical treatments with expert hands and advanced technology — making minor skin surgeries safe and effective.",
+    items: [
+      "Vitiligo Surgery", "Nail Surgery", "Acne Scar Surgery",
+      "Ear Lobe Repair", "Mole Removal", "Cysts & Lipoma",
+      "Radiofrequency Surgeries", "Hair Transplantation", "Fat Transfer",
+    ],
   },
   {
-    titleEn: "Non-Surgical Body Contouring",
-    titleAr: "نحت الجسم بدون جراحة",
-    descEn: "Advanced techniques to sculpt and tighten the body without surgical intervention.",
-    descAr: "تقنيات متطورة لتنسيق القوام وشد الجسم بدون تدخل جراحي",
+    title: "Laser & Aesthetics",
+    desc: "Advanced skin and hair treatments including chemical peels, laser therapies, microneedling, PRP, Botox, fillers, and anti-aging procedures.",
+    items: [
+      "Chemical Peels", "PRP & GFC", "Mesotherapy", "Medifacials - Hydrafacial",
+      "Laser Hair Removal", "Laser Resurfacing", "Microneedling",
+      "Thread Lift", "Skin Rejuvenation", "Botox & Fillers",
+      "Anti-Aging Procedures", "Skin Boosters", "Vampire Facial", "Stretch Marks",
+    ],
   },
-  {
-    titleEn: "Hydrafacial",
-    titleAr: "الهيدرافيشل",
-    descEn: "Deep cleansing and instant hydration for healthy, radiant, and refreshed skin.",
-    descAr: "تنظيف عميق وترطيب فوري يمنح البشرة إشراقة صحية ونضارة ملحوظة.",
-  },
-  {
-    titleEn: "Fillers & Botox",
-    titleAr: "الفيلر والبوتكس",
-    descEn: "Precise aesthetic treatments to enhance facial features and soften wrinkles naturally.",
-    descAr: "حلول تجميلية دقيقة لتعزيز الملامح وتقليل التجاعيد بنتائج طبيعية.",
-  },
-  {
-    titleEn: "Hair & Hair Loss Treatments",
-    titleAr: "علاج الشعر والتساقط",
-    descEn: "Specialized therapies designed to stimulate hair growth and strengthen follicles.",
-    descAr: "برامج علاجية متخصصة لتحفيز نمو الشعر وتقوية البصيلات",
-  },
-  {
-    titleEn: "Mesotherapy",
-    titleAr: "الميزوثيرابي",
-    descEn: "A nourishing treatment for skin and hair that enhances vitality and natural radiance.",
-    descAr: "علاج مغذ للبشرة والشعر يعزز الحيوية والإشراقة من الداخل",
-  },
-  {
-    titleEn: "Non-Surgical Skin Tightening",
-    titleAr: "شد البشرة غير الجراحي",
-    descEn: "Modern skin-tightening solutions that improve firmness and elasticity without surgery.",
-    descAr: "تقنيات حديثة لشد البشرة وتحسين مرونتها بدون جراحة",
-  },
-  {
-    titleEn: "Anti-Aging Treatments",
-    titleAr: "علاجات مكافحة علامات التقدم بالعمر",
-    descEn: "Advanced solutions that help maintain youthful, firm, and naturally refreshed skin.",
-    descAr: "حلول متقدمة تساعد على الحفاظ على شباب البشرة ومرونتها بمظهر طبيعي ومتجدد",
-  },
-  {
-    titleEn: "Rhinoplasty Surgery",
-    titleAr: "عملية تجميل الأنف",
-    descEn: "Refined nasal reshaping procedures focused on enhancing balance and natural harmony.",
-    descAr: "إجراءات تجميلية دقيقة لتحسين شكل الأنف مع الحفاظ على التناسق الطبيعي.",
-  },
-];
-
-const serviceImages = [
-  "/services/dermatology-consultation.jpg",
-  "/services/laser-hair-removal.png",
-  "/services/botox-fillers.jpg",
-  "/services/hydrafacial.webp",
-  "/services/acne-treatment.jpg",
-  "/services/skin-rejuvenation.jpg",
-  "/services/prp-therapy.jpeg",
-  "/services/hair-loss-treatment.jpg",
-  "/services/pigmentation-treatment.jpg",
-  "/services/anti-aging-solutions.webp",
 ];
 
 const doctors = [
   {
-    name: "Dr. Nourah Al-Sulaili",
-    nameAr: "د. نورة الصليلي",
-    roleEn: "Consultant Dermatologist & Aesthetic Specialist",
-    roleAr: "استشارية الأمراض الجلدية والتجميل",
-    bioEn: "Dr. Nourah Al-Sulaili provides advanced dermatological care that combines medical precision, the latest laser technologies, and non-surgical aesthetic procedures to achieve natural and safe results.",
-    bioAr: "تقدم د. نورة رعاية جلدية متقدمة تجمع بين الدقة الطبية، أحدث تقنيات الليزر، والإجراءات التجميلية غير الجراحية لتحقيق نتائج طبيعية وآمنة.",
+    name: "Dr. Varsha R. Koti",
+    roleEn: "MBBS, MD(DVL), DNB, FRGUHS - Dermatosurgery",
+    bioEn: "Dr. Varsha R Koti is a board certified Consultant Dermatologist with over 5+ years of experience specializing in Clinical Dermatology, Dermatosurgery, Lasers and Aesthetic Dermatology. She is committed to providing advanced, personalized skincare solutions — combining clinical precision with a compassionate approach to help patients achieve healthy, radiant skin.",
     highlightsEn: [
-      "Internationally Certified",
-      "Advanced Expertise in Aesthetic Medicine & Laser Treatments",
-      "Extensive Clinical Experience",
+      "Board Certified Consultant Dermatologist",
+      "5+ Years Clinical Experience",
+      "Expertise in Dermatosurgery, Lasers & Aesthetics",
     ],
-    highlightsAr: ["معتمدة دوليا", "خبرة متقدمة في التجميل والليزر", "خبرة سريرية واسعة"],
-    image: "/Dr_Nourah.png",
-  },
-  {
-    name: "Dr. Majed Al Taqi, MD, FRCS(C)",
-    nameAr: "د. ماجد التقي",
-    roleEn: "Plastic & Reconstructive Surgeon",
-    roleAr: "جراح التجميل والترميم",
-    bioEn: "Consultant in Plastic and Reconstructive Surgery – Canadian Board Certified (FRCS(C)). Dr. Majed offers advanced expertise in plastic and reconstructive surgery, with a focus on facial aesthetics, body contouring, and complex reconstructive procedures, in addition to non-surgical aesthetic treatments delivered in line with the highest international standards.",
-    bioAr: "استشاري جراحة التجميل والترميم – البورد الكندي FRCS(C). يقدم د. ماجد خبرة متقدمة في جراحات التجميل والترميم، مع تخصص في تجميل الوجه، تنسيق القوام، والإجراءات الإصلاحية المتقدمة، بالإضافة إلى العلاجات التجميلية غير الجراحية وفق أحدث المعايير العالمية.",
-    highlightsEn: [
-      "Canadian board-certified (FRCS(C))",
-      "Advanced expertise in surgical and non-surgical aesthetic procedures",
-      "Extensive clinical and international experience",
-    ],
-    highlightsAr: ["معتمد بالبورد الكندي", "خبرة متقدمة في الجراحة والتجميل غير الجراحي", "خبرة سريرية ودولية واسعة"],
-    image: "/Dr_Majed.jpg",
+    image: "/doctorimage1.jpg",
   },
 ];
 
 const faqs = [
   {
-    q: "Do you offer consultations in both Arabic and English?",
-    a: "Yes. Our team supports both Arabic and English consultations for local and international patients.",
+    q: "Do you offer consultations in English, Kannada, and Hindi?",
+    a: "Yes. Dr. Varsha and our team provide consultations in English, Kannada, and Hindi for the comfort of all patients.",
+  },
+  {
+    q: "Where is the clinic located?",
+    a: "We are located at 1st Floor, M M ARCADE, 6th Cross, Subash Nagar, Nelamangala, Bengaluru - 562 123.",
+  },
+  {
+    q: "What are your clinic hours?",
+    a: "We are open Monday to Saturday from 10:00 AM to 8:00 PM, and Sunday from 10:00 AM to 2:00 PM.",
   },
   {
     q: "How soon can I get an appointment?",
-    a: "Most premium consultations are available within 24-48 hours depending on doctor schedule.",
+    a: "Most consultations are available within 24-48 hours depending on the doctor's schedule.",
   },
   {
-    q: "Are your laser and injectables FDA approved?",
-    a: "We use internationally approved devices and protocols with strict safety standards.",
+    q: "Are your treatments safe and approved?",
+    a: "All our procedures are performed using FDA-approved technologies and are firmly rooted in evidence-based medical guidelines, ensuring the highest standards of safety and efficacy.",
   },
   {
     q: "Can I book an online consultation first?",
@@ -272,13 +171,14 @@ const faqs = [
   },
 ];
 
-const navAnchors = ["home", "services", "doctors", "gallery", "booking", "contact"];
-const clinicLocation = "T tower, Sharhabil Bin Hasanah St, مقابل 30000, Kuwait";
-const clinicCoordinates = "29.3245213,48.0118032";
-const mapsDirectionsUrl = "https://maps.app.goo.gl/T4fYJDhiRpvdwsy99";
+const navAnchors = ["home", "services", "about", "testimonials", "contact"];
+const clinicLocation = "1st Floor, M M ARCADE, 6th Cross, Subash Nagar, Nelamangala, Bengaluru, Karnataka - 562 123";
+const clinicCoordinates = "13.1023,77.3933";
+const mapsDirectionsUrl = "https://maps.app.goo.gl/1bZup8cJXSnK5hdg7";
+const bookingUrl = "https://hplix.in/HPL191347";
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang] = useState<Lang>("en");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [isLoading, setIsLoading] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(52);
@@ -311,22 +211,28 @@ export default function Home() {
     () => ({
       "@context": "https://schema.org",
       "@type": "MedicalClinic",
-      name: "Al Taqi Poly Clinic",
+      name: "Prashali Skin Sciences",
       medicalSpecialty: "Dermatology",
-      telephone: "+96522641061",
-      areaServed: "Kuwait",
-      availableLanguage: ["English", "Arabic"],
+      telephone: "+919606042223",
+      areaServed: "Nelamangala, Bangalore",
+      availableLanguage: ["English", "Kannada", "Hindi"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: clinicLocation,
-        addressLocality: "Kuwait City",
-        addressCountry: "KW",
+        streetAddress: "1st Floor, M M ARCADE, 6th Cross, Subash Nagar",
+        addressLocality: "Nelamangala",
+        addressRegion: "Karnataka",
+        postalCode: "562123",
+        addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 29.3245213,
-        longitude: 48.0118032,
+        latitude: 13.1023,
+        longitude: 77.3933,
       },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "14:00" },
+      ],
     }),
     []
   );
@@ -350,37 +256,43 @@ export default function Home() {
   const testimonials = useMemo(
     () => [
       {
-        name: "Sarah M.",
-        text:
-          lang === "en"
-            ? "The clinic is elegant and the doctor gave a very clear treatment roadmap. My pigmentation improved in 6 weeks."
-            : "العيادة راقية والطبيبة قدمت خطة علاج واضحة جدا. تحسن التصبغ لدي خلال 6 أسابيع.",
+        name: "Aarti Mehta",
+        text: "I had been struggling with pigmentation for years. After just a few sessions here, my skin looks visibly brighter and healthier. So grateful for the care and expertise!",
       },
       {
-        name: "Ahmad A.",
-        text:
-          lang === "en"
-            ? "Best laser experience in Kuwait. Professional team, luxury environment, and visible results."
-            : "أفضل تجربة ليزر في الكويت. فريق احترافي وبيئة فاخرة ونتائج واضحة.",
+        name: "Vikram Raj",
+        text: "Hair thinning had taken a toll on my confidence. The customized treatment plan not only helped me regain hair but also my self-esteem. Thank you, doctor!",
       },
       {
-        name: "Noura K.",
-        text:
-          lang === "en"
-            ? "The online consultation and follow-up reminders made everything easy. Highly recommended."
-            : "الاستشارة الإلكترونية والمتابعة الذكية جعلت كل شيء سهلا. أنصح بها بشدة.",
+        name: "Riya Nambiar",
+        text: "Teenage acne had left scars and dullness. The results after my treatment have been amazing — clear skin and a glow I never thought I'd have again!",
+      },
+      {
+        name: "Sneha Patil",
+        text: "I visited just before my wedding and opted for the glow treatment. My skin was radiant, and I received so many compliments on my big day!",
+      },
+      {
+        name: "Anirudh Shetty",
+        text: "Persistent dandruff and itching were making daily life uncomfortable. The doctor identified the root cause and solved it within weeks.",
+      },
+      {
+        name: "Meenal Verma",
+        text: "An old burn scar on my face had always made me conscious. The laser sessions made a noticeable difference. I'm finally at peace with my skin.",
+      },
+      {
+        name: "Ramesh Kumar",
+        text: "From the consultation to follow-ups, everything was smooth and professional. I appreciated how well the doctor explained each step of the process.",
       },
     ],
-    [lang]
+    []
   );
 
   useEffect(() => {
     const root = document.documentElement;
-    root.lang = lang;
-    root.dir = lang === "ar" ? "rtl" : "ltr";
+    root.lang = "en";
+    root.dir = "ltr";
     root.setAttribute("data-theme", theme);
-    root.style.scrollBehavior = "smooth";
-  }, [lang, theme]);
+  }, [theme]);
 
   useEffect(() => {
     const introTimer = window.setTimeout(() => {
@@ -471,7 +383,7 @@ export default function Home() {
                 className="mx-auto rounded-2xl border border-white/20"
                 priority
               />
-              <p className="mt-4 text-[0.72rem] uppercase tracking-[0.3em]">Al Taqi Poly Clinic</p>
+              <p className="mt-4 text-[0.72rem] uppercase tracking-[0.3em]">Prashali Skin Sciences</p>
               <div className="mt-5 h-[2px] w-52 overflow-hidden rounded bg-white/15">
                 <motion.div
                   className="h-full bg-gradient-to-r from-[#e8d2a3] via-[#c9a468] to-[#e8d2a3]"
@@ -498,11 +410,11 @@ export default function Home() {
         <div className="mx-auto mt-4 flex w-[94%] max-w-7xl items-center justify-between rounded-2xl border border-white/20 bg-black/25 px-4 py-3 text-white backdrop-blur-xl md:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-[44px] w-[44px] items-center justify-center rounded-xl border border-white/30 bg-black/30">
-              <Image src="/logo-mark.svg" alt="Al Taqi Poly Clinic" width={38} height={38} className="rounded-lg" priority />
+              <Image src="/logo-mark.svg" alt="Prashali Skin Sciences" width={38} height={38} className="rounded-lg" priority />
             </div>
             <div className="flex flex-col justify-center leading-tight">
-              <p className="font-medium text-[0.95rem] tracking-wide">Al Taqi Poly Clinic</p>
-              <p className="mt-[2px] text-[0.7rem] uppercase tracking-[0.16em] text-white/75">Plastic Surgery, Dermatology &amp; Aesthetics</p>
+              <p className="font-medium text-[0.95rem] tracking-wide">Prashali Skin Sciences</p>
+              <p className="mt-[2px] text-[0.7rem] uppercase tracking-[0.16em] text-white/75">Dermatology &amp; Aesthetic Medicine</p>
             </div>
           </div>
 
@@ -522,12 +434,7 @@ export default function Home() {
             >
               {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button
-              onClick={() => setLang((prev) => (prev === "en" ? "ar" : "en"))}
-              className="rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold tracking-[0.18em] text-white"
-            >
-              {lang === "en" ? "AR" : "EN"}
-            </button>
+
           </div>
         </div>
       </nav>
@@ -585,15 +492,15 @@ export default function Home() {
             className="space-y-6 text-white"
             style={{ x: heroParallaxX, y: heroParallaxY }}
           >
-            <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[0.72rem] uppercase tracking-[0.2em]">Where Beauty Meets Expertise</p>
+            <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[0.72rem] uppercase tracking-[0.2em]">Expert Dermatological Care</p>
             <h1 className="cinematic-title max-w-4xl text-5xl font-semibold sm:text-6xl lg:text-7xl">{t.heroTitle}</h1>
             <p className="max-w-2xl text-base text-white/85 sm:text-lg">{t.heroText}</p>
             <div className="flex flex-wrap gap-3">
-              <a href="#booking" className="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition">
+              <a href={bookingUrl} target="_blank" rel="noreferrer" className="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition">
                 {t.bookNow}
                 <ArrowUpRight size={16} />
               </a>
-              <a href="#services" className="outline-btn inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
+              <a href="#about" className="outline-btn inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
                 {t.explore}
               </a>
             </div>
@@ -646,13 +553,11 @@ export default function Home() {
           >
             <p className="text-xs uppercase tracking-[0.28em] text-[var(--gold)]">About Clinic</p>
             <h2 className="text-4xl text-[var(--text)] md:text-5xl">
-              {lang === "en"
-                ? "A new standard in advanced medical aesthetics and skincare in Kuwait."
-                : "معيار جديد للجمال والرعاية الطبية المتقدمة في الكويت."}
+              Advanced Technology. Trusted Protocols.
             </h2>
             <p className="max-w-xl text-[var(--muted)]">{t.aboutText}</p>
             <div className="grid grid-cols-3 gap-3">
-              {["48k+", "17+", "220k+"].map((value, idx) => (
+              {["500+", "98%", "5+"].map((value, idx) => (
                 <motion.div key={value} whileHover={{ y: -3 }} className="glass rounded-2xl p-3 text-center">
                   <p className="text-2xl font-semibold text-[var(--gold)]">{value}</p>
                   <p className="text-xs text-[var(--muted)]">{t.counters[idx]}</p>
@@ -708,29 +613,28 @@ export default function Home() {
 
         <section id="services">
           <h2 className="mb-6 text-4xl">{t.servicesTitle}</h2>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            {services.map((service, i) => (
-              <motion.article
-                key={service.titleEn}
-                whileHover={{ y: -5, rotateX: 2 }}
-                transition={{ type: "spring", stiffness: 180, damping: 14 }}
-                className="glass interactive-card group flex h-full flex-col rounded-2xl p-4"
+          <div className="grid gap-6 md:grid-cols-3">
+            {serviceCategories.map((cat, i) => (
+              <motion.div
+                key={cat.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass rounded-2xl p-5"
               >
-                <Sparkles className="mb-3 text-[var(--gold)]" size={20} />
-                <h3 className="text-lg">{lang === "en" ? service.titleEn : service.titleAr}</h3>
-                <p className="mt-2 text-sm text-[var(--muted)]">
-                  {lang === "en" ? service.descEn : service.descAr}
-                </p>
-                <div className="mt-4 mt-auto h-28 overflow-hidden rounded-xl">
-                  <Image
-                    src={serviceImages[i]}
-                    alt={lang === "en" ? service.titleEn : service.titleAr}
-                    width={400}
-                    height={260}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </motion.article>
+                <Sparkles className="mb-3 text-[var(--gold)]" size={22} />
+                <h3 className="text-xl font-semibold">{cat.title}</h3>
+                <p className="mt-2 text-sm text-[var(--muted)]">{cat.desc}</p>
+                <ul className="mt-4 space-y-2">
+                  {cat.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-[var(--muted)]">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -738,9 +642,9 @@ export default function Home() {
         <section id="doctors">
           <div className="mb-5">
             <p className="text-xs uppercase tracking-[0.2em] text-[var(--gold)]">{t.doctorTitle}</p>
-            <h2 className="mt-2 text-4xl">{lang === "en" ? "Our Specialists" : "فريق الأطباء"}</h2>
+            <h2 className="mt-2 text-4xl">Our Specialist</h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             {doctors.map((doctor) => (
               <motion.article key={doctor.name} whileHover={{ y: -4 }} className="glass luxury-border overflow-hidden rounded-3xl">
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f3eadc]">
@@ -753,14 +657,11 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-5 text-[var(--text)]">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--gold)]">{lang === "en" ? doctor.roleEn : doctor.roleAr}</p>
-                  <h3 className="mt-2 text-2xl">{lang === "en" ? doctor.name : doctor.nameAr ?? doctor.name}</h3>
-                  <p className="mt-3 text-sm text-[var(--muted)]">{lang === "en" ? doctor.bioEn : doctor.bioAr}</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--gold)]">{doctor.roleEn}</p>
+                  <h3 className="mt-2 text-2xl">{doctor.name}</h3>
+                  <p className="mt-3 text-sm text-[var(--muted)]">{doctor.bioEn}</p>
                   <ul className="mt-4 space-y-2 text-sm text-[var(--muted)]">
-                    {(lang === "en"
-                      ? doctor.highlightsEn ?? ["Board Certified", "Aesthetic Expertise", "Extensive Clinical Experience"]
-                      : doctor.highlightsAr ?? ["معتمدة دوليا", "خبرة تجميلية متقدمة", "خبرة سريرية واسعة"]
-                    ).map((point, idx) => (
+                    {doctor.highlightsEn.map((point, idx) => (
                       <li key={point} className="flex items-center gap-2">
                         {idx === 0 ? <ShieldCheck size={16} /> : idx === 1 ? <Sparkles size={16} /> : <CalendarCheck2 size={16} />}
                         {point}
@@ -774,27 +675,18 @@ export default function Home() {
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-[var(--gold)]">Clinic Focus</p>
                 <h3 className="mt-2 text-3xl">
-                  {lang === "en" ? "Two specialists, one seamless treatment journey." : "اختصاصان… ورحلة علاجية متكاملة"}
+                  Expert dermatology care, tailored just for you.
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                  {lang === "en"
-                    ? "Dr. Nourah leads precision dermatology, advanced laser treatments, and aesthetic care, while Dr. Majed provides plastic and reconstructive surgery alongside non-surgical cosmetic procedures. Together, they deliver a comprehensive treatment experience under one roof."
-                    : "تقود د. نورة خدمات الجلدية الدقيقة، الليزر، والعلاجات التجميلية المتقدمة، بينما يقدم د. ماجد جراحات التجميل والترميم إلى جانب الإجراءات التجميلية غير الجراحية. معًا نوفر تجربة علاجية متكاملة تحت سقف واحد."}
+                  At Prashali Skin Sciences, Dr. Varsha R Koti provides comprehensive dermatology services — from medical dermatology to advanced aesthetic treatments. Every treatment plan is personalized to your unique skin needs.
                 </p>
                 <ul className="mt-5 space-y-3 text-sm text-[var(--muted)]">
-                  {(lang === "en"
-                    ? [
-                        "Precision medical dermatology supported by advanced laser technology",
-                        "Advanced aesthetic treatments and skin refinement",
-                        "Canadian board-certified plastic and reconstructive surgery",
-                        "Personalized treatment plans led by certified specialists",
-                      ]
-                    : [
-                        "طب جلدية دقيق مدعوم بأحدث تقنيات الليزر",
-                        "علاجات تجميلية متقدمة وتحسين جودة البشرة",
-                        "جراحة تجميل وترميم معتمدة بالبورد الكندي",
-                      ]
-                  ).map((point) => (
+                  {[
+                    "Medical & clinical dermatology",
+                    "Advanced laser and aesthetic treatments",
+                    "Personalized skin care plans",
+                    "Compassionate, patient-first approach",
+                  ].map((point) => (
                     <li key={point} className="flex items-start gap-3">
                       <span className="mt-1 h-2.5 w-2.5 rounded-full bg-[var(--gold)]" />
                       {point}
@@ -803,11 +695,9 @@ export default function Home() {
                 </ul>
               </div>
               <div className="mt-6 rounded-2xl border border-[var(--line)] bg-white/25 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-[var(--gold)]">{lang === "en" ? "Patient Promise" : "وعدنا للمرضى"}</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-[var(--gold)]">Our Promise</p>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  {lang === "en"
-                    ? "Your beauty is our responsibility. We build personalized plans that balance safety, elegance, and long-term results."
-                    : "جمالك هو مسؤوليتنا. نضع خطط علاجية مخصصة توازن بين الأمان، الأناقة، والنتائج طويلة الأمد"}
+                  Your skin health is our priority. We build personalized plans that balance safety, efficacy, and long-term results.
                 </p>
               </div>
             </aside>
@@ -871,35 +761,31 @@ export default function Home() {
             <h2 className="text-4xl">{t.bookingTitle}</h2>
             <p className="mt-2 text-[var(--muted)]">{t.bookingSubtitle}</p>
             <form className="mt-5 grid gap-3 sm:grid-cols-2">
-              <input className="rounded-xl border border-[var(--line)] bg-white/50 p-3" placeholder={lang === "en" ? "Full Name" : "الاسم الكامل"} />
-              <input className="rounded-xl border border-[var(--line)] bg-white/50 p-3" placeholder={lang === "en" ? "Phone Number" : "رقم الهاتف"} />
+              <input className="rounded-xl border border-[var(--line)] bg-white/50 p-3" placeholder="Full Name" />
+              <input className="rounded-xl border border-[var(--line)] bg-white/50 p-3" placeholder="Phone Number" />
               <input type="date" className="rounded-xl border border-[var(--line)] bg-white/50 p-3" />
               <select className="rounded-xl border border-[var(--line)] bg-white/50 p-3">
-                <option>{lang === "en" ? "Preferred Time" : "الوقت المفضل"}</option>
+                <option>Preferred Time</option>
                 <option>10:00 AM</option>
                 <option>12:30 PM</option>
                 <option>6:00 PM</option>
               </select>
-              <textarea className="rounded-xl border border-[var(--line)] bg-white/50 p-3 sm:col-span-2" rows={4} placeholder={lang === "en" ? "Share your concern" : "اكتب ملاحظاتك"} />
+              <textarea className="rounded-xl border border-[var(--line)] bg-white/50 p-3 sm:col-span-2" rows={4} placeholder="Share your concern" />
               <button className="gold-btn rounded-xl px-4 py-3 text-sm font-semibold sm:col-span-2">{t.submit}</button>
             </form>
           </div>
 
           <div className="space-y-3">
-            <a href="https://wa.me/96550440655" className="glass flex items-center justify-between rounded-2xl p-4">
-              <span className="flex items-center gap-2"><MessageCircle size={18} /> {lang === "en" ? "WhatsApp Dr. Majed" : "واتساب د. ماجد"}</span>
+            <a href={bookingUrl} target="_blank" rel="noreferrer" className="glass flex items-center justify-between rounded-2xl p-4">
+              <span className="flex items-center gap-2"><CalendarCheck2 size={18} /> {t.bookNow}</span>
               <ArrowUpRight size={16} />
             </a>
-            <a href="https://wa.me/96550440877" className="glass flex items-center justify-between rounded-2xl p-4">
-              <span className="flex items-center gap-2"><MessageCircle size={18} /> {lang === "en" ? "WhatsApp Dr. Nourah" : "واتساب د. نورة"}</span>
+            <a href="https://wa.me/919606042223" className="glass flex items-center justify-between rounded-2xl p-4">
+              <span className="flex items-center gap-2"><MessageCircle size={18} /> {t.whatsapp}</span>
               <ArrowUpRight size={16} />
             </a>
-            <a href="tel:+96522641061" className="glass flex items-center justify-between rounded-2xl p-4">
+            <a href="tel:+919606042223" className="glass flex items-center justify-between rounded-2xl p-4">
               <span className="flex items-center gap-2"><Phone size={18} /> {t.callNow}</span>
-              <ArrowUpRight size={16} />
-            </a>
-            <a href="#" className="glass flex items-center justify-between rounded-2xl p-4">
-              <span className="flex items-center gap-2"><Clock3 size={18} /> {t.online}</span>
               <ArrowUpRight size={16} />
             </a>
           </div>
@@ -925,15 +811,15 @@ export default function Home() {
           <h2 className="mb-5 text-4xl">{t.blogTitle}</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              "How Kuwait Climate Affects Skin Barrier Health",
-              "What to Expect from Medical-Grade Laser Programs",
-              "Botox and Fillers: Safety, Timing, and Best Outcomes",
+              "Understanding Acne: Causes, Treatments, and Prevention",
+              "The Complete Guide to Laser Hair Removal",
+              "PRP Therapy: What It Is and How It Helps Hair & Skin",
             ].map((title, idx) => (
               <article key={title} className="glass rounded-2xl overflow-hidden">
                 <Image src={galleryImages[idx]} alt={title} width={600} height={360} className="h-40 w-full object-cover" />
                 <div className="p-4">
                   <h3 className="text-xl">{title}</h3>
-                  <p className="mt-2 text-sm text-[var(--muted)]">SEO optimized educational content for informed skincare decisions.</p>
+                  <p className="mt-2 text-sm text-[var(--muted)]">Expert insights for informed skincare decisions.</p>
                 </div>
               </article>
             ))}
@@ -979,20 +865,20 @@ export default function Home() {
                 <h2 className="text-4xl">{t.instagramTitle}</h2>
               </div>
               <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
-                Connect with the doctors on Instagram for updates, behind-the-scenes content, and treatment highlights.
+                Follow Prashali Skin Sciences on Instagram for updates, behind-the-scenes content, and treatment highlights.
               </p>
               <div className="mt-4 inline-flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-white/45 px-4 py-3 text-sm text-[var(--muted)] shadow-sm">
                 <MessageCircle className="mt-0.5 shrink-0 text-[var(--gold)]" size={18} />
                 <div>
                   <p className="font-medium text-[var(--text)]">A personal note from our team</p>
                   <p className="mt-1 leading-6">
-                    Dr. Nourah and Dr. Majed welcome you to follow along, send a DM, or reach out with your skin goals. We love turning questions into a clear care plan.
+                    Dr. Varsha R Koti welcomes you to follow along, send a DM, or reach out with your skin goals. We love turning questions into a clear care plan.
                   </p>
                   <p className="mt-3 font-serif text-base italic text-[var(--text)]">
-                    Your beauty is our responsibility.
+                    Your skin health is our priority.
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.22em] text-[var(--gold)]">
-                    Dr. Nourah AlSulaili & Dr. Majed Al Taqi
+                    Dr. Varsha R Koti
                   </p>
                 </div>
               </div>
@@ -1025,26 +911,25 @@ export default function Home() {
       <footer id="contact" className="mt-8 bg-[#0f0f13] py-10 text-[#eee5db]">
         <div className="mx-auto grid w-[92%] max-w-7xl gap-5 md:grid-cols-4">
           <div>
-            <h3 className="text-2xl">Al Taqi Poly Clinic</h3>
+            <h3 className="text-2xl">Prashali Skin Sciences</h3>
             <p className="mt-2 text-sm text-[#cbbba9]">{t.footerTag}</p>
           </div>
           <div>
             <h4 className="text-sm uppercase tracking-[0.2em] text-[#ccb183]">Contact</h4>
-            <p className="mt-2 text-sm">+965 2264 1061</p>
-            <p className="text-sm">info@altaqipolyclinic.com</p>
+            <p className="mt-2 text-sm">+91 96060 42223</p>
             <p className="mt-2 text-sm text-[#cbbba9]">{clinicLocation}</p>
             <a href={mapsDirectionsUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-sm text-[#e6c996] underline underline-offset-4">
-              {lang === "en" ? "Get Directions" : "عرض الاتجاهات"}
+              Get Directions
             </a>
           </div>
           <div>
             <h4 className="text-sm uppercase tracking-[0.2em] text-[#ccb183]">Hours</h4>
-            <p className="mt-2 text-sm">Sat - Thu: 9:00 AM - 9:00 PM</p>
-            <p className="text-sm">Friday: Closed</p>
+            <p className="mt-2 text-sm">Mon - Sat: 10:00 AM - 8:00 PM</p>
+            <p className="text-sm">Sunday: 10:00 AM - 2:00 PM</p>
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/10">
             <iframe
-              title="Kuwait clinic map"
+              title="Clinic location map"
               src={mapSrc}
               loading="lazy"
               className="h-40 w-full"
@@ -1053,24 +938,17 @@ export default function Home() {
           </div>
         </div>
         <div className="mx-auto mt-8 w-[92%] max-w-7xl border-t border-white/10 pt-4 text-xs text-[#cbbba9]">
-          <p>© {currentYear} Al Taqi Poly Clinic. All rights reserved.</p>
+          <p>© {currentYear} Prashali Skin Sciences. All rights reserved.</p>
         </div>
       </footer>
 
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
         <a
-          href="https://wa.me/96550440655"
+          href="https://wa.me/919606042223"
           className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-2xl"
         >
           <MessageCircle size={18} />
-          {lang === "en" ? "WhatsApp Dr. Majed" : "واتساب د. ماجد"}
-        </a>
-        <a
-          href="https://wa.me/96550440877"
-          className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-2xl"
-        >
-          <MessageCircle size={18} />
-          {lang === "en" ? "WhatsApp Dr. Nourah" : "واتساب د. نورة"}
+          {t.whatsapp}
         </a>
       </div>
 
